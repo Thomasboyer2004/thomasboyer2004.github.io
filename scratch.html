@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Thomas Boyer | Home</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- Header uses relative positioning with an absolutely positioned badge inside -->
+<div id="header">
+  <h1>Welcome to My Website</h1>
+  <div id="badge">IS 201</div>
+</div>
+
+<div class="box" id="intro">
+  <img src="images/coast.jpg" alt="California coastline" width="320" height="180" class="float-right">
+  <h2>About This Site</h2>
+  <p>Hi! My name is <span class="highlight">Thomas Boyer</span>. I study finance at BYU and I am heading into wealth management.<br>
+  I grew up in California, so I miss the ocean a lot.<br>
+  <span style="color: #e0662b; font-style: italic;">Thanks for stopping by!</span></p>
+  <p>Jump to: <a href="#goals">My Goals</a> | <a href="#skills">My Skills</a> | <a href="#photos">Photos</a> | <a href="#video">Video</a> | <a href="#graph">Graph</a> | <a href="#links">Links</a></p>
+  <div class="clear"></div>
+</div>
+
+<div class="box">
+  <h2 id="goals">My Goals</h2>
+  <ol>
+    <li>Graduate from BYU with a finance degree</li>
+    <li>Pass the SIE and Series 7 exams
+      <ul>
+        <li>Study a little every day</li>
+        <li>Take practice exams</li>
+      </ul>
+    </li>
+    <li>Start a career in wealth management</li>
+  </ol>
+  <p class="quote">"The best investment you can make is in yourself."</p>
+</div>
+
+<div class="box">
+  <h2 id="skills">My Skills</h2>
+  <ul>
+    <li>Excel and financial modeling</li>
+    <li>HTML and CSS</li>
+    <li>Tableau and SQL</li>
+  </ul>
+  <img src="images/mountains.jpg" alt="Mountains at sunrise" width="480" height="270" class="centerimg">
+  <p class="caption">One of my favorite places to hike</p>
+</div>
+
+<div class="box">
+  <h2 id="photos">Photos</h2>
+  <div class="stack">
+    <img src="images/aerial.jpg" alt="Aerial view of the coast" class="photo1">
+    <img src="images/road.jpg" alt="Coastal highway" class="photo2">
+  </div>
+</div>
+
+<div class="box">
+  <h2 id="video">Video</h2>
+  <p>Is a financial advisor worth it, or should you invest on your own?</p>
+  <iframe class="centerimg" width="800" height="450" src="https://www.youtube.com/embed/o4l9UIiFfSE" title="CFP Reviews Vanguard's Advisor Study" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+
+<div class="box">
+  <h2 id="graph">Tableau Graph</h2>
+  <p>This map shows investment advisers around the world. Use the filters to narrow it down.</p>
+  <div class="graph">
+    <iframe src="https://public.tableau.com/views/RegisteredInvestmentAdvisersandExemptReportingAdvisers1/Dashboard1?:showVizHome=no&amp;:embed=true" title="Map of investment advisers"></iframe>
+  </div>
+  <p class="caption">Made by <a href="https://public.tableau.com/app/profile/evan.wollin/viz/RegisteredInvestmentAdvisersandExemptReportingAdvisers1/Dashboard1">Evan Wollin on Tableau Public</a></p>
+</div>
+
+<div class="box">
+  <h2 id="links">Links</h2>
+  <p><a href="index.html" title="My professional home page">My Home Page</a></p>
+  <p><a href="resume.html" title="My resume">My Résumé</a></p>
+  <p><a href="quiz.html" title="My web app">Series Exam Quiz</a></p>
+  <p><a href="pages/about.html" title="Go to my About page">More About Me</a></p>
+  <p><a href="https://www.byu.edu" title="Brigham Young University">BYU Website</a></p>
+  <p><a href="#header">Back to top</a></p>
+</div>
+
+<!-- Fixed footer stays at the bottom while scrolling -->
+<div id="footer">&copy; 2026 Thomas Boyer | <a href="index.html">Home</a> | <a href="pages/about.html">About</a></div>
+</body>
+</html>

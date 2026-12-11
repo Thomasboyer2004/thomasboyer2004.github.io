@@ -1,0 +1,55 @@
+/* External stylesheet shared by every page */
+/* Overwriting default HTML element styles */
+body { font-family: "Trebuchet MS", Arial, sans-serif; background-color: #f4f7fb; color: #222; margin: 0; padding-bottom: 70px; }
+h1 { color: #002e5d; text-align: center; }
+h2 { color: #1c5d99; text-decoration: underline; }
+p { line-height: 1.5; }
+/* Custom class selectors */
+.highlight { background-color: #fff3b0; font-weight: bold; }
+.center { text-align: center; }
+/* ID selector */
+#intro { background-color: #e3eefa; }
+/* Link states */
+a:link { color: #1c5d99; }
+a:visited { color: #7a3e9d; }
+a:hover { color: #e0662b; text-decoration: none; }
+/* Box model: border, padding, margin */
+.box { border: 3px solid #002e5d; padding: 20px; margin: 20px; background-color: white; }
+/* Block image centered with auto margins */
+.centerimg { display: block; margin-left: auto; margin-right: auto; }
+/* Positioning */
+#header { position: relative; background-color: #002e5d; color: white; padding: 15px; }
+#header h1 { color: white; }
+#badge { position: absolute; top: 10px; right: 15px; background-color: #e0662b; padding: 5px 10px; z-index: 2; }
+#relbox { position: relative; left: 30px; top: 10px; }
+.float-right { float: right; margin: 0 0 10px 15px; }
+.layer1 { position: absolute; top: 0; left: 0; width: 120px; height: 80px; background-color: #9fc9f0; z-index: 1; }
+.layer2 { position: absolute; top: 30px; left: 40px; width: 120px; height: 80px; background-color: #e0662b; z-index: 3; }
+.stage { position: relative; height: 130px; }
+.clear { clear: both; }
+/* Fixed positioning */
+#footer { position: fixed; bottom: 0; left: 0; width: 100%; height: 30px; padding: 10px; background-color: #002e5d; color: white; text-align: center; }
+#footer a { color: #9fc9f0; }
+/* Overlapping photo stack using absolute positioning and z-index */
+.stack { position: relative; height: 400px; }
+.photo1 { position: absolute; top: 0; left: 0; width: 320px; z-index: 1; border: 6px solid white; box-shadow: 0 2px 8px #888; }
+.photo2 { position: absolute; top: 60px; left: 220px; width: 320px; z-index: 3; border: 6px solid white; box-shadow: 0 2px 8px #888; }
+.quote { position: relative; left: 30px; font-style: italic; color: #1c5d99; }
+.caption { text-align: center; color: #555; }
+
+/* Crop photos instead of squishing them, and keep everything on the screen */
+img { object-fit: cover; max-width: 100%; }
+.box iframe { max-width: 100%; border: 0; }
+/* The Tableau map is wide, so shrink it on laptops and scroll on phones */
+.graph { overflow-x: auto; }
+.graph iframe { display: block; width: 1460px; max-width: none; height: 850px; }
+@media (max-width: 1560px) { .graph iframe { zoom: 0.8; } }
+#footer { box-sizing: border-box; height: auto; }
+@media (max-width: 640px) {
+  #header h1 { font-size: 24px; padding-top: 30px; }
+  .float-right { float: none; margin: 0; }
+  .centerimg { height: auto; }
+  iframe.centerimg { aspect-ratio: 16 / 9; }
+  .stack { height: auto; }
+  .photo1, .photo2 { position: static; width: 100%; box-sizing: border-box; margin-bottom: 12px; }
+}

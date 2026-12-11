@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Series Exam Quiz</title>
+<link rel="icon" href="data:,">
+<style>
+  body { font-family: Verdana, sans-serif; line-height: 1.5; color: #1d2b36; background-color: #e8eef3; margin: 0; padding: 24px 16px; }
+  #box { max-width: 600px; margin: 0 auto; background-color: white; padding: 28px; border-radius: 8px; }
+  h1 { font-size: 28px; margin-top: 0; }
+  h2 { font-size: 20px; }
+  button { display: block; width: 100%; margin: 10px 0; padding: 14px; font: inherit; text-align: left; color: inherit; background-color: #f3f6f9; border: 1px solid #8a9aa8; border-radius: 6px; cursor: pointer; }
+  button:hover { background-color: #d5e4f2; }
+  li { margin-bottom: 10px; }
+  a { color: #0b5394; }
+  .small { font-size: 14px; color: #4c5c69; }
+</style>
+</head>
+<body>
+<div id="box">
+  <h1>Which Series exam do you need?</h1>
+  <div id="quiz"></div>
+  <p><a href="scratch.html">Back</a></p>
+</div>
+
+<script>
+// ----- EDIT THE WORDING HERE -----
+const questions = {
+  job: { text: "What do you want to do?", answers: {
+    sell: "Sell investments",
+    advise: "Give advice for a fee",
+    both: "Both",
+    unsure: "I'm not sure yet" } },
+  products: { text: "What would you sell?", answers: {
+    all: "Everything, including stocks, bonds and options",
+    funds: "Just mutual funds and variable annuities" } },
+  sie: { text: "Have you passed the SIE?", answers: { yes: "Yes", no: "No" } },
+  firm: { text: "Do you work at a brokerage firm?", answers: { yes: "Yes", no: "No" } }
+};
+
+const exams = {
+  "SIE": "Covers the basics. You can take it without a job at a firm.",
+  "Series 6": "Lets you sell mutual funds and variable annuities.",
+  "Series 7": "Lets you sell almost every kind of investment.",
+  "Series 63": "Covers the state laws for selling investments.",
+  "Series 65": "Lets you give investment advice for a fee.",
+  "Series 66": "Combines the 63 and 65. It only counts if you also pass the 7."
+};
+// ---------------------------------
+
+let picks = {};
+
+// Skip the questions that don't matter for this person
+function nextQuestion() {
+  if (!picks.job) return "job";
+  if (picks.job === "advise") return null;
+  if (picks.job !== "unsure" && !picks.products) return "products";
+  if (!picks.sie) return "sie";
+  if (picks.job !== "unsure" && !picks.firm) return "firm";
+  return null;
+}
+
+// Decide which exams to list, in order
+function getExams() {
+  if (picks.job === "advise") return ["Series 65"];
+  const list = picks.sie === "no" ? ["SIE"] : [];
+  if (picks.job === "unsure") return list;
+  list.push(picks.products === "all" ? "Series 7" : "Series 6");
+  if (picks.job === "sell") list.push("Series 63");
+  else if (picks.products === "all") list.push("Series 66");
+  else list.push("Series 63", "Series 65");
+  return list;
+}
+
+function show() {
+  const quiz = document.getElementById("quiz");
+  const id = nextQuestion();
+  quiz.innerHTML = "";
+  if (id) {
+    quiz.innerHTML = "<h2>" + questions[id].text + "</h2>";
+    for (const key in questions[id].answers) {
+      const button = document.createElement("button");
+      button.textContent = questions[id].answers[key];
+      button.onclick = function () { picks[id] = key; show(); };
+      quiz.appendChild(button);
+    }
+    return;
+  }
+  const list = getExams();
+  let html = "<h2>Your exams</h2>";
+  if (list.length > 0) {
+    html += "<ol>";
+    for (const exam of list) html += "<li><b>" + exam + ":</b> " + exams[exam] + "</li>";
+    html += "</ol>";
+  } else {
+    html += "<p>You already have the SIE, so decide on a job first. The next exam depends on it.</p>";
+  }
+  if (picks.firm === "no") html += "<p>You'll need a firm to sponsor you before you can take the " + list.find(e => e === "Series 6" || e === "Series 7") + ".</p>";
+  html += "<p class='small'>Your firm and state have the final say on what you need.</p>";
+  html += "<p>You can study for these at <a href='https://financeexampro.com'>Finance Exam Pro</a>, the site I founded.</p>";
+  quiz.innerHTML = html;
+  const again = document.createElement("button");
+  again.textContent = "Start over";
+  again.onclick = function () { picks = {}; show(); };
+  quiz.appendChild(again);
+}
+show();
+</script>
+</body>
+</html>

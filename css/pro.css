@@ -1,0 +1,18 @@
+/* Small overrides on top of Bootstrap for the professional pages */
+:root { --ink:#16302b; --accent:#1f6f5c; --paper:#f7f8f6; }
+body { font-family:"Source Sans 3",system-ui,sans-serif; color:#24312e; background:#fff; font-size:1.075rem; }
+h1,h2,h3,.navbar-brand { font-family:"Source Serif 4",Georgia,serif; color:var(--ink); font-weight:600; }
+a { color:var(--accent); } a:hover { color:var(--ink); }
+.navbar { border-bottom:1px solid #dfe5e2; background:#fff; }
+.nav-link.active { color:var(--accent)!important; font-weight:600; }
+.btn-accent { background:var(--accent); color:#fff; } .btn-accent:hover,.btn-accent:focus-visible { background:var(--ink); color:#fff; }
+.btn-quiet { border:1px solid #9fb0aa; color:var(--ink); } .btn-quiet:hover { background:var(--ink); color:#fff; }
+.hero { background:var(--paper); }
+.hero img { width:100%; max-width:420px; border-radius:.5rem; }
+.card { border-color:#dfe5e2; }
+.resume h2 { font-size:1.45rem; border-bottom:2px solid var(--accent); padding-bottom:.35rem; margin:2.5rem 0 1.25rem; }
+.resume h3 { font-size:1.15rem; margin:0; }
+.job { margin-bottom:1.75rem; } .job ul { margin:.5rem 0 0; padding-left:1.2rem; } .job li { margin-bottom:.3rem; }
+.when { color:#586b65; white-space:nowrap; } .org { color:#586b65; }
+footer { background:var(--ink); color:#dfe9e5; } footer a { color:#fff; } footer a:hover { color:#bfe3d7; }
+@media print { nav,footer,.no-print { display:none!important; } body { font-size:11pt; } }
